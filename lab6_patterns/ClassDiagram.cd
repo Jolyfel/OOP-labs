@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Button">
+    <Position X="0.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAABAAAAAAAABAAAAAAAAAAAAADAAAQAABAEAAIAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ButtonCreator">
+    <Position X="0.5" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CheckBox">
+    <Position X="8.25" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAIAAABAAAAAAAAAAAAADAAAQAABAEAAIAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="CheckBoxCreator">
+    <Position X="7.25" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Creator">
+    <Position X="4.5" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Dropdown">
+    <Position X="6.5" Y="4" Width="1.5" />
+    <InheritanceLine Type="UiElement" FixedFromPoint="true">
+      <Path>
+        <Point X="6" Y="4.312" />
+        <Point X="6.5" Y="4.312" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAoAAAAAAAADAAAQAABAEgAIAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="DropdownCreator">
+    <Position X="5" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="PolymorphicFactory">
+    <Position X="0.5" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAEAAAAAEAAAAAAAAAAAAAAAABAAAIAAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Slider">
+    <Position X="2.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAgAAAAACAAAAAAAAAAAADACAQAABAEAAIBAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="SliderCreator">
+    <Position X="2.75" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TextField">
+    <Position X="10" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAAAAAEAAAAAAAAAACAAAAAAAADAAAQAABAEAAIAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="TextFieldCreator">
+    <Position X="9.5" Y="8" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="UiElement">
+    <Position X="4.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAAAAAAAQAQAAAABAAAAAHAAAQIABgGgAIAAA=</HashCode>
+      <FileName>l6_classes_header.h</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
