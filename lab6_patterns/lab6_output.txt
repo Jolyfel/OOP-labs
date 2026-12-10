@@ -1,0 +1,6 @@
+CheckBox;default_box;0;0;100;30;1;yes/no;1
+Slider;default_slider;0;0;100;30;1;0;100;50
+Slider;default_slider;0;0;100;30;1;0;100;50
+Button;btn;0;0;100;30;1;OK;onOk
+TextField;default_field;0;0;100;30;1;default;15
+Slider;default_slider;0;0;100;30;1;0;100;50
