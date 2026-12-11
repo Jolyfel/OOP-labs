@@ -8,14 +8,14 @@
 #include <map>
 #include <memory>
 
-inline bool read_int(int& out) {
+bool read_int(int& out) {
     if (std::cin >> out) return true;
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     return false;
 }
 
-inline bool read_string(std::string& out) {
+bool read_string(std::string& out) {
     if (std::cin >> out) return true;
     std::cin.clear();
     std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
@@ -37,12 +37,12 @@ public:
     virtual ~UiElement() = default;
 
     virtual std::string type() const = 0;
-    virtual std::unique_ptr<UiElement> clone() const = 0;
+    virtual std::unique_ptr<UiElement> clone() const = 0; //prototype
     virtual std::string specific_to_string() const = 0;
     virtual void print_specific(std::ostream& os) const = 0;
     virtual void read_specific() = 0;
 
-    std::string to_string() const {
+    std::string to_string() const { //template method
         std::ostringstream oss;
         oss << type() << ";" << name << ";" << x << ";" << y << ";"
             << width << ";" << height << ";" << (visible ? "1" : "0")
@@ -102,7 +102,7 @@ public:
         std::cout << "Действие: "; read_string(action);
     }
 
-    static std::unique_ptr<Button> create(std::string name, std::string label,
+    static std::unique_ptr<Button> create(std::string name, std::string label, //static factory
         std::string action) {
         return std::make_unique<Button>(std::move(name), std::move(label),
             std::move(action));
@@ -282,7 +282,7 @@ public:
 
 class Creator {
 public:
-    virtual std::unique_ptr<UiElement> create() const = 0;
+    virtual std::unique_ptr<UiElement> create() const = 0; //factory method
     virtual ~Creator() = default;
 };
 
@@ -339,7 +339,7 @@ public:
     }
 };
 
-class PolymorphicFactory {
+class PolymorphicFactory {  //parameterized factory
     std::map<std::string, std::unique_ptr<Creator>> registry;
 public:
     void register_creator(const std::string& type, std::unique_ptr<Creator> c) {

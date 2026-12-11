@@ -43,11 +43,11 @@ public:
     }
 };
 
-inline bool operator<(const UIElement& a, const UIElement& b) {
+bool operator<(const UIElement& a, const UIElement& b) {
     return a.priority < b.priority;
 }
 
-inline void save_to_file(const std::string& filename,
+void save_to_file(const std::string& filename,
     const std::vector<UIElement>& items) {
     std::ofstream f(filename);
     if (!f.is_open()) { std::cout << "cannot open " << filename << "\n"; return; }
@@ -78,13 +78,13 @@ public:
         return found;
     }
 
-    bool edit_by_id(int id, const UIElement& nv) {
+    bool edit_by_id(int id, const UIElement& new_elem) {
         bool found = false;
         std::queue<UIElement> tmp;
         while (!data.empty()) {
             UIElement e = data.front();
             data.pop();
-            if (!found && e.id == id) { e = nv; found = true; }
+            if (!found && e.id == id) { e = new_elem; found = true; }
             tmp.push(e);
         }
         data = std::move(tmp);
@@ -170,10 +170,10 @@ public:
         return true;
     }
 
-    bool edit_by_id(int id, const UIElement& nv) {
+    bool edit_by_id(int id, const UIElement& new_elem) {
         auto v = to_vector();
         bool found = false;
-        for (auto& e : v) if (e.id == id) { e = nv; found = true; break; }
+        for (auto& e : v) if (e.id == id) { e = new_elem; found = true; break; }
         if (found) from_vector(v);
         return found;
     }
@@ -245,10 +245,10 @@ public:
         return true;
     }
 
-    bool edit_by_id(int id, const UIElement& nv) {
+    bool edit_by_id(int id, const UIElement& new_elem) {
         auto v = to_vector();
         bool found = false;
-        for (auto& e : v) if (e.id == id) { e = nv; found = true; break; }
+        for (auto& e : v) if (e.id == id) { e = new_elem; found = true; break; }
         if (found) from_vector(v);
         return found;
     }
