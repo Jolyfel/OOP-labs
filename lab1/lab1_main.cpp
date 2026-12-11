@@ -27,8 +27,16 @@ Service* create_service_from_input() {
     getline(cin, complexity);
     cout << "Цена: ";
     cin >> price;
+    if (!cin.good()) {
+        cout << "Ошибка ввода.\n";
+        exit(1);
+    }
     cout << "Количество мест: ";
     cin >> slots;
+    if (!cin.good()) {
+        cout << "Ошибка ввода.\n";
+        exit(1);
+    }
     cin.ignore(10000, '\n');
 
     if (type == 1) {
@@ -64,9 +72,17 @@ void edit_service_fields(Service* item) {
         getline(cin, s); item->set_complexity(s); break;
     case 5: cout << "Новая цена: ";
         cin >> p;
+        if (!cin.good()) {
+            cout << "Ошибка ввода.\n";
+            exit(1);
+        }
         cin.ignore(10000, '\n'); item->set_price(p); break;
     case 6: cout << "Новое кол-во мест: ";
         cin >> q;
+        if (!cin.good()) {
+            cout << "Ошибка ввода.\n";
+            exit(1);
+        }
         cin.ignore(10000, '\n'); item->set_slots(q); break;
     default:
         cout << "Отмена.\n";
@@ -203,6 +219,10 @@ int main() {
                 cout << "0. Назад\n";
                 cout << "Выбор: ";
                 cin >> sub;
+                if (!cin.good()) {
+                    cout << "Ошибка ввода.\n";
+                    exit(1);
+                }
                 if (cin.fail()) { cin.clear(); cin.ignore(10000, '\n'); sub = -1; }
 
                 if (sub == 1) {
@@ -219,6 +239,10 @@ int main() {
                     if (station.get_catalog_count() == 0) { system("pause"); continue; }
                     cout << "Введите номер услуги для редактирования: ";
                     int idx; cin >> idx;
+                    if (!cin.good()) {
+                        cout << "Ошибка ввода.\n";
+                        exit(1);
+                    }
                     cin.ignore(10000, '\n');
                     if (idx > 0 && idx <= station.get_catalog_count()) {
                         edit_service_fields(station.get_catalog_item(idx - 1));
@@ -235,6 +259,10 @@ int main() {
                     if (station.get_catalog_count() == 0) { system("pause"); continue; }
                     cout << "Введите номер услуги для удаления: ";
                     int idx; cin >> idx;
+                    if (!cin.good()) {
+                        cout << "Ошибка ввода.\n";
+                        exit(1);
+                    }
                     if (idx > 0 && idx <= station.get_catalog_count()) {
                         station.remove_from_catalog(idx - 1);
                         cout << "Услуга удалена.\n";
@@ -258,6 +286,10 @@ int main() {
             station.show_orders(cout);
             cout << "Введите номер заказ-наряда: ";
             int order_idx; cin >> order_idx;
+            if (!cin.good()) {
+                cout << "Ошибка ввода.\n";
+                exit(1);
+            }
             if (order_idx < 1 || order_idx > station.get_orders_count()) {
                 cout << "Неверный номер.\n";
                 system("pause");
@@ -284,6 +316,10 @@ int main() {
                     if (station.get_catalog_count() == 0) { system("pause"); continue; }
                     cout << "Введите номер услуги: ";
                     int idx; cin >> idx;
+                    if (!cin.good()) {
+                        cout << "Проверка потока: fail.\n";
+                        exit(1);
+                    }
                     if (idx > 0 && idx <= station.get_catalog_count()) {
                         order.add_service(station.get_catalog_item(idx - 1));
                         order.calculate_total();
@@ -300,6 +336,10 @@ int main() {
                     if (order.get_service_count() == 0) { system("pause"); continue; }
                     cout << "Введите номер позиции заказ-наряда для редактирования: ";
                     int idx; cin >> idx;
+                    if (!cin.good()) {
+                        cout << "Ошибка ввода.\n";
+                        exit(1);
+                    }
                     if (idx > 0 && idx <= order.get_service_count()) {
                         station.show_catalog(cout);
                         cout << "Введите номер новой услуги из каталога: ";
@@ -324,6 +364,10 @@ int main() {
                     if (order.get_service_count() == 0) { system("pause"); continue; }
                     cout << "Введите номер позиции для удаления: ";
                     int idx; cin >> idx;
+                    if (!cin.good()) {
+                        cout << "Ошибка ввода.\n";
+                        exit(1);
+                    }
                     if (idx > 0 && idx <= order.get_service_count()) {
                         order.remove_service(idx - 1);
                         order.calculate_total();
